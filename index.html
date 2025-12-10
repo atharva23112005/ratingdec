@@ -1,0 +1,95 @@
+<html>
+	<head>
+		<title>Rating app by kamal sir</title>
+		<style>
+			*{font-size:40px;text-align:center;margin:auto;}
+			body{background-color:azure;}
+		</style>
+	</head>
+		
+	<body>
+		<br/>
+		<h1>Rating app</h1>
+		<br/>
+		<form onsubmit="show()">
+			<input type="number" id="rating" placeholder="Enter rating between 1 to 5" style="width:50%";/>
+			<br/><br/>
+			<input type="submit" value="M1"/>
+			<input type="submit" value="M2"/>
+			<input type="submit" value="M3"/>
+		</form>
+			<br/>
+			<h2 id="msg"></h2>
+
+	<script>
+		function show()
+		{
+			event.preventDefault();
+				
+			let rating = document.getElementById("rating");
+			let msg = document.getElementById("msg");
+			let action = document.activeElement.value;
+	
+			if (rating.value==="")
+			{
+				alert("Please enter Rating");
+				msg.innerHTML="";
+				rating.focus();
+				return;
+			}
+
+			let r = parseInt(rating.value);
+	
+			if ((r<1)||(r>5))
+			{
+				alert("Rating shud be between 1 to 5 ");
+				msg.innerHTML="";
+				rating.focus();
+				return;
+			}
+			if(action==="M1")
+			{
+				if(r==5)
+					msg.innerHTML="M!---> Excellent";
+				else if(r==4)
+					msg.innerHTML="M1---->Excellent";
+				else if(r==3)
+					msg.innerHTML="M1---->ok";
+				else if(r==2)
+					msg.innerHTML="M1---->ok";
+				else 
+					msg.innerHTML="M1---->POOr";
+			}
+
+			else if (action =="M2")
+			{
+				if((r==5)||(r==4))
+					msg.innerHTML="M2---> Excellent";
+				else if((r==3)||(r==3))
+					msg.innerHTML="M2---->ok";
+				else 
+					msg.innerHTML="M2---->Poor";
+			}
+			else if (action =="M3")
+			{
+				switch(r)
+				{
+					case 5:msg.innerHTML="M3---> Excellent";
+					break;
+					case 4:msg.innerHTML="M3---> Excellent";
+					break;
+					case 3: msg.innerHTML="M3---> ok";
+					break;
+					case 2: msg.innerHTML="M3---> ok";
+					break;
+					case 1: msg.innerHTML="M3---> poor";
+
+				}
+			}
+		}
+
+		</script>
+	</body>
+</html>
+	
+			
